@@ -8,6 +8,7 @@ from ..system import run, chmod_file
 from ..util import (
     enforce_types,
     is_static_file,
+    is_m3u8
 )
 from ..config import (
     MEDIA_TIMEOUT,
@@ -22,7 +23,7 @@ from ..logging_util import TimedProgress
 
 @enforce_types
 def should_save_media(link: Link, out_dir: Optional[Path]=None, overwrite: Optional[bool]=False) -> bool:
-    if is_static_file(link.url):
+    if is_static_file(link.url) and not is_m3u8(link.url):
         return False
 
     out_dir = out_dir or Path(link.link_dir)

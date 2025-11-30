@@ -75,6 +75,9 @@ def is_static_file(url: str):
     from .config import STATICFILE_EXTENSIONS
     return extension(url).lower() in STATICFILE_EXTENSIONS
 
+def is_m3u8(url: str):
+    print(extension(url).lower())
+    return extension(url).lower() == 'm3u8'
 
 def enforce_types(func):
     """

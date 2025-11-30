@@ -24,7 +24,7 @@ TAG_NAME="${1:-$(git rev-parse --abbrev-ref HEAD)}"
 VERSION="$(jq -r '.version' < "$REPO_DIR/package.json")"
 SHORT_VERSION="$(echo "$VERSION" | perl -pe 's/(\d+)\.(\d+)\.(\d+)/$1.$2/g')"
 GIT_SHA=sha-"$(git rev-parse --short HEAD)"
-SELECTED_PLATFORMS="${2:-$SUPPORTED_PLATFORMS}"
+SELECTED_PLATFORMS="linux/amd64"
 
 echo "[+] Building Docker image: tag=$TAG_NAME version=$SHORT_VERSION arch=$SELECTED_PLATFORMS"
 
@@ -60,7 +60,7 @@ function create_builder() {
 
 function recreate_builder() {
     # Install QEMU binaries for cross-platform building if not installed
-    docker run --privileged --rm 'tonistiigi/binfmt' --install all
+    # docker run --privileged --rm 'tonistiigi/binfmt' --install all
 
     remove_builder
     create_builder
@@ -82,23 +82,4 @@ echo "[+] Building archivebox:$VERSION docker image..."
 # docker build . --no-cache -t archivebox-dev \
 # replace --load with --push to deploy
 docker buildx build --platform "$SELECTED_PLATFORMS" --load . \
-               -t archivebox/archivebox \
-               -t archivebox/archivebox:$TAG_NAME \
-               -t archivebox/archivebox:$VERSION \
-               -t archivebox/archivebox:$SHORT_VERSION \
-               -t archivebox/archivebox:$GIT_SHA \
-               -t archivebox/archivebox:latest \
-               -t archivebox/archivebox:stable \
-               -t nikisweeting/archivebox \
-               -t nikisweeting/archivebox:$TAG_NAME \
-               -t nikisweeting/archivebox:$VERSION \
-               -t nikisweeting/archivebox:$SHORT_VERSION \
-               -t nikisweeting/archivebox:$GIT_SHA \
-               -t nikisweeting/archivebox:latest \
-               -t nikisweeting/archivebox:stable \
-               -t ghcr.io/archivebox/archivebox/archivebox:$TAG_NAME \
-               -t ghcr.io/archivebox/archivebox/archivebox:$VERSION \
-               -t ghcr.io/archivebox/archivebox/archivebox:$SHORT_VERSION \
-               -t ghcr.io/archivebox/archivebox/archivebox:$GIT_SHA \
-               -t ghcr.io/archivebox/archivebox/archivebox:latest \
-               -t ghcr.io/archivebox/archivebox/archivebox:stable
+               -t archivebox/archivebox:with-m3u8
